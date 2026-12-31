@@ -1,0 +1,31 @@
+# Frontend
+**/node_modules/
+**/dist/
+*.tsbuildinfo
+
+# Python
+**/__pycache__/
+*.pyc
+**/.venv/
+**/venv/
+**/.venv-1/
+
+# Environment secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Vector database
+**/chroma_db/
+PDF_Chunking/*.npy
+PDF_Chunking/*.pdf
+PDF_Chunking/output_chunks.txt
+
+# Uploaded documents
+**/uploads/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
