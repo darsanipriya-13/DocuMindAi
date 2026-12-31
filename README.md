@@ -1,8 +1,7 @@
 # 📚 DocuMind AI – Intelligent PDF-Based RAG Application
 
-\<p align="center">   \<b>Upload PDFs. Ask Questions. Get Context-Aware Answers.\</b> \</p>
-
-\<p align="center">   A Retrieval-Augmented Generation (RAG) application that allows users to interact with PDF documents through natural language questions. \</p>
+Upload PDFs. Ask Questions. Get Context-Aware Answers
+  A Retrieval-Augmented Generation (RAG) application that allows users to interact with PDF documents through natural language questions.
 
 ## 🌐 Live Demo
 
