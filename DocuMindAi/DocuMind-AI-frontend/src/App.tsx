@@ -93,7 +93,7 @@ function buildPdfUrl(documentName: string, page?: number | null) {
   const fragment = page != null ? `#page=${page}` : "";
   return `/files/${encodeURIComponent(documentName)}${fragment}`;
 }
-
+const API_BASE = "https://documind-aibackend.onrender.com";
 export default function App() {
   const [theme, setTheme] = useState<Theme>(() => {
     try {
@@ -222,7 +222,7 @@ export default function App() {
   const loadDocuments = async () => {
     setBackendStatus("checking");
     try {
-      const response = await fetch("/documents");
+      const response = await fetch(`${API_BASE}/documents`);
       if (!response.ok) {
         setBackendStatus("offline");
         return;
@@ -271,11 +271,12 @@ export default function App() {
       formData.append("file", file);
 
       try {
-        const response = await fetch("/upload", {
-          method: "POST",
-          body: formData,
-        });
-        const data = await response.json().catch(() => ({}));
+  const response = await fetch(`${API_BASE}/upload`, {
+    method: "POST",
+    body: formData,
+  });
+
+  const data = await response.json().catch(() => ({}));
 
         if (!response.ok) {
           throw new Error(data.detail || `Upload failed (${response.status})`);
@@ -359,15 +360,14 @@ export default function App() {
     setIsSending(true);
 
     try {
-      const response = await fetch("/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question: clean,
-          ...(selectedSource ? { source: selectedSource } : {}),
-        }),
-      });
-
+  const response = await fetch(`${API_BASE}/ask`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question: clean,
+      ...(selectedSource ? { source: selectedSource } : {}),
+    }),
+  });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(data.detail || `API Error: ${response.status}`);
