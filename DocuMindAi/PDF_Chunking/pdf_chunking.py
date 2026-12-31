@@ -1,8 +1,9 @@
 from functools import lru_cache
 import os
+import numpy as np
 from pypdf import PdfReader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from sentence_transformers import SentenceTransformer
+from langchain_community.embeddings import FastEmbedEmbeddings 
 import chromadb
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -11,8 +12,9 @@ CHROMA_DIR = os.path.join(BASE_DIR, "chroma_db")
 
 @lru_cache(maxsize=1)
 def get_embedding_model():
-    return SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
-
+    return FastEmbedEmbeddings(
+        model_name="sentence-transformers/all-MiniLM-L6-v2"
+    )
 
 # FUNCTION 1: Read PDF and extract text
 def extract_pdf_text(pdf_path):
@@ -76,15 +78,12 @@ def save_chunks(chunks):
 
 # FUNCTION 6: Convert chunks into vectors
 def create_embeddings(chunks):
-
     model = get_embedding_model()
-
-    vectors = model.encode(chunks)
+    vectors = model.embed_documents(chunks)
 
     print("\nEmbeddings generated successfully!")
 
-    return vectors
-
+    return np.array(vectors, dtype=np.float32)
 
 # FUNCTION 7: Store vectors in ChromaDB
 def store_in_chromadb(chunks, vectors, pdf_path):

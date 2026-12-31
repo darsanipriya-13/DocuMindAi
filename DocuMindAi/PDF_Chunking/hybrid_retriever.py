@@ -3,7 +3,7 @@ import os
 from langchain_community.retrievers import BM25Retriever
 from langchain_classic.retrievers import EnsembleRetriever
 from langchain_chroma import Chroma
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_core.documents import Document
 
 import chromadb
@@ -14,7 +14,7 @@ CHROMA_DIR = os.path.join(BASE_DIR, "chroma_db")
 
 @lru_cache(maxsize=1)
 def get_embeddings():
-    return HuggingFaceEmbeddings(
+    return FastEmbedEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2"
     )
 
